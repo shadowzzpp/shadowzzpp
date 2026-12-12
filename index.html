@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>shadowzzpp | защита в сети</title>
+<meta name="claude:search" content="Личная страница-визитка в хакерском стиле, черно-зеленая, в духе терминала и OSINT. Рассказывает о помощи с защитой в интернете и содержит кнопку перехода в Telegram.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#000;--line:#0a3315;--green:#2bff6a;--text:#b9f5c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.65 "JetBrains Mono",ui-monospace,Consolas,monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;opacity:.1;pointer-events:none}
+main{position:relative;max-width:680px;margin:0 auto;padding:56px 20px}
+h1{color:var(--green);font-size:clamp(2rem,10vw,4rem);line-height:1.1;text-shadow:0 0 18px #2bff6a88;overflow-wrap:anywhere}
+.sub{margin:12px 0 32px}
+section{background:var(--panel);border:1px solid var(--line);padding:20px;margin-bottom:20px}
+h2{color:var(--green);font-size:1.05rem;margin-bottom:10px}
+ul{padding-left:20px}
+.btn{display:block;text-align:center;padding:18px;background:var(--green);color:#000;font-weight:800;text-decoration:none;box-shadow:0 0 24px #2bff6a66}
+.btn:hover{background:#8dffad}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stickers{display:flex;justify-content:space-around;font-size:2.6rem;margin:0 0 20px}
+.stickers span{transform:rotate(-14deg);filter:drop-shadow(0 0 8px #2bff6a)}
+.stickers span:nth-child(even){transform:scaleX(-1) rotate(-14deg)}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<main>
+  <h1>shadowzzpp <svg width="72" height="48" aria-hidden="true" style="vertical-align:middle;transform:rotate(-12deg)"><use href="#deagle"/></svg></h1>
+  <p class="sub">Помогаю защититься в интернете.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="deagle" viewBox="0 0 120 80"><path fill="#000" stroke="#9a9a9a" stroke-width="2" d="M4 14h6V9h6v5h82V9h6v5h10v18l-6 6H76l-4 6-2 8H56l-2-8-4 32H24l10-35-8-5H4z"/><path fill="#9a9a9a" d="M57 40h11l-2 8h-7zM6 25h104v2H6zM86 17h3v7h-3zM93 17h3v7h-3zM100 17h3v7h-3z"/></symbol></svg>
+  <section>
+    <h2>$ whoami</h2>
+    <p>Увлекаюсь OSINT и цифровой безопасностью. Помогаю людям понять, что о них видно в сети, и защитить свои аккаунты и данные.</p>
+  </section>
+  <section>
+    <h2>$ help</h2>
+    <ul>
+      <li>Защита аккаунтов: пароли и двухфакторная аутентификация</li>
+      <li>Проверка, что о вас можно найти в открытом доступе (только с вашего согласия)</li>
+      <li>Как распознать фишинг и мошенников</li>
+    </ul>
+  </section>
+  <section lang="en">
+    <h2>$ whoami --en</h2>
+    <p>I’m into OSINT and digital security. I help people understand what can be seen about them online and protect their accounts and data.</p>
+    <ul>
+      <li>Account protection: passwords and two-factor authentication</li>
+      <li>Checking what can be found about you in public sources (only with your consent)</li>
+      <li>How to spot phishing and scammers</li>
+    </ul>
+  </section>
+  <a class="btn" href="https://t.me/shadowzzpp" target="_blank" rel="noopener noreferrer">Написать мне в Telegram / Message me on Telegram</a>
+</main>
+<script>
+const c=document.getElementById('rain'),x=c.getContext('2d');let d=[];
+function size(){c.width=innerWidth;c.height=innerHeight;d=Array(Math.ceil(c.width/18)).fill(0).map(()=>Math.random()*c.height/18)}
+function draw(){x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2bff6a';x.font='14px monospace';d.forEach((y,i)=>{x.fillText(Math.random()>.5?'1':'0',i*18,y*18);d[i]=y*18>c.height&&Math.random()>.97?0:y+1})}
+addEventListener('resize',size);size();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(draw,70);
+</script>
+</body>
+</html>
